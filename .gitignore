@@ -1,0 +1,15 @@
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Local database and backups
+*.sql
+*.sql.zip
+*.bak
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
