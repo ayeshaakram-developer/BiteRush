@@ -1,0 +1,413 @@
+/* =====================================================================
+   BITERUSH — ORDER SUCCESS PAGE (PREMIUM DARK THEME, CSS ONLY)
+   Drop-in replacement for your order-success stylesheet.
+   NOTE: style.css also has a global .success-message alert style; here
+   it is neutralised (higher specificity) because on this page it is
+   just a paragraph inside the card.
+===================================================================== */
+
+/* ---------- TOKENS ---------- */
+:root {
+    --ok-orange: #FF6B2C;
+    --ok-gold: #FFB547;
+    --ok-green: #4ADE80;
+    --ok-bg: #151515;
+    --ok-card: #1D1D1D;
+    --ok-muted: #BDBDBD;
+    --ok-line: rgba(255, 255, 255, .08);
+    --ok-line-strong: rgba(255, 255, 255, .16);
+
+    --ok-grad-fire: linear-gradient(135deg, #FF6B2C 0%, #FF8A3D 55%, #FFB547 100%);
+    --ok-grad-text: linear-gradient(90deg, #FF6B2C, #FFB547);
+
+    --ok-font-display: "Bricolage Grotesque", "Arial Black", Arial, sans-serif;
+
+    --ok-glow: 0 8px 28px rgba(255, 107, 44, .35);
+    --ok-ease: cubic-bezier(.22, .8, .24, 1);
+    --ok-t: .35s var(--ok-ease);
+}
+
+/* ---------- PAGE ---------- */
+.success-page {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 75vh;
+    padding: 65px 20px !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(255, 107, 44, .16), transparent 32%),
+        radial-gradient(circle at 85% 90%, rgba(74, 222, 128, .10), transparent 32%),
+        var(--ok-bg);
+}
+
+/* floating ambient orbs */
+.success-page::before,
+.success-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.success-page::before {
+    width: 300px;
+    height: 300px;
+    top: -90px;
+    right: 12%;
+    background: rgba(255, 181, 71, .13);
+    animation: okFloat 10s ease-in-out infinite;
+}
+
+.success-page::after {
+    width: 260px;
+    height: 260px;
+    bottom: -90px;
+    left: 10%;
+    background: rgba(255, 107, 44, .13);
+    animation: okFloat 12s ease-in-out infinite reverse;
+}
+
+/* ---------- CARD ---------- */
+.success-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 660px;
+    background: linear-gradient(180deg, #222, var(--ok-card));
+    border: 1px solid var(--ok-line-strong);
+    border-radius: 28px;
+    padding: clamp(30px, 5vw, 48px);
+    text-align: center;
+    color: #fff;
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, .3),
+        0 24px 64px rgba(0, 0, 0, .55);
+}
+
+.success-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--ok-grad-fire);
+}
+
+.success-card::after {
+    content: "";
+    position: absolute;
+    top: -130px;
+    left: 50%;
+    width: 340px;
+    height: 240px;
+    translate: -50% 0;
+    background: radial-gradient(closest-side, rgba(74, 222, 128, .14), transparent);
+    pointer-events: none;
+}
+
+.success-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- ICON ---------- */
+.success-icon {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    background: linear-gradient(145deg, rgba(74, 222, 128, .28), rgba(34, 197, 94, .1));
+    border: 1px solid rgba(74, 222, 128, .45);
+    color: var(--ok-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    margin: 0 auto 24px;
+    box-shadow: 0 0 40px rgba(74, 222, 128, .22);
+}
+
+/* expanding ring */
+.success-icon::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 2px solid rgba(74, 222, 128, .5);
+    animation: okRing 2.6s ease-out 1.1s infinite;
+    pointer-events: none;
+}
+
+/* ---------- HEADLINE ---------- */
+.success-label {
+    display: inline-block;
+    color: var(--ok-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.success-card h1 {
+    font-family: var(--ok-font-display);
+    color: #fff;
+    font-size: clamp(25px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin: 12px 0;
+}
+
+/* neutralise the global .success-message alert box */
+.success-card .success-message {
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    color: var(--ok-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    animation: none;
+}
+
+/* ---------- ORDER NUMBER ---------- */
+.order-number-box {
+    background: linear-gradient(135deg, rgba(255, 107, 44, .12), rgba(255, 181, 71, .05));
+    border: 1px dashed rgba(255, 181, 71, .55);
+    border-radius: 16px;
+    padding: 18px;
+    margin: 28px 0;
+}
+
+.order-number-box span,
+.order-number-box strong {
+    display: block;
+}
+
+.order-number-box span {
+    color: var(--ok-muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.order-number-box strong {
+    font-family: var(--ok-font-display);
+    font-size: clamp(21px, 4vw, 26px);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    background: var(--ok-grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    word-break: break-all;
+}
+
+/* ---------- DETAILS ---------- */
+.success-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    text-align: left;
+    padding: 22px 0;
+    border-top: 1px solid var(--ok-line);
+    border-bottom: 1px solid var(--ok-line);
+}
+
+.success-details div span,
+.success-details div strong {
+    display: block;
+}
+
+.success-details div span {
+    color: #9a9a9a;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.success-details div strong {
+    color: #fff;
+    font-size: 14px;
+}
+
+/* ---------- ITEMS ---------- */
+.success-items {
+    text-align: left;
+    margin-top: 26px;
+}
+
+.success-items h2 {
+    font-family: var(--ok-font-display);
+    font-size: 19px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 14px;
+}
+
+.success-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--ok-line);
+    color: #f0f0f0;
+    font-size: 14px;
+    transition: background var(--ok-t), padding var(--ok-t);
+}
+
+.success-item small {
+    display: block;
+    color: #9a9a9a;
+    margin-top: 5px;
+}
+
+.success-item > strong {
+    white-space: nowrap;
+    color: #fff;
+}
+
+.success-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 20px 0;
+    font-weight: 700;
+    font-size: 17px;
+    color: #fff;
+}
+
+.success-total strong {
+    font-family: var(--ok-font-display);
+    font-size: 26px;
+    white-space: nowrap;
+    background: var(--ok-grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- BUTTON ---------- */
+.success-button {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    background: var(--ok-grad-fire);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: var(--ok-glow);
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 15px;
+    transition: transform var(--ok-t), box-shadow var(--ok-t);
+}
+
+.success-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform .7s var(--ok-ease);
+    pointer-events: none;
+}
+
+.success-button:hover {
+    background: var(--ok-grad-fire);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 38px rgba(255, 107, 44, .55);
+}
+
+.success-button:hover::before { transform: translateX(120%); }
+
+.success-button:active { transform: translateY(0) scale(.98); }
+
+.success-button i { transition: transform var(--ok-t); }
+.success-button:hover i { transform: translateX(5px); }
+
+.success-footer {
+    color: #8f8f8f;
+    font-size: 13px;
+    margin: 22px 0 0;
+}
+
+/* ---------- MOTION ---------- */
+@keyframes okRise {
+    from { opacity: 0; translate: 0 26px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes okPop {
+    0%   { opacity: 0; scale: .4; }
+    60%  { opacity: 1; scale: 1.12; }
+    100% { opacity: 1; scale: 1; }
+}
+
+@keyframes okRing {
+    0%   { transform: scale(1);   opacity: .8; }
+    100% { transform: scale(1.7); opacity: 0; }
+}
+
+@keyframes okFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-18px); }
+}
+
+/* one orchestrated entrance: the card, then each block in turn */
+.success-card { animation: okRise .9s var(--ok-ease) both; }
+
+.success-card > * { animation: okRise .8s var(--ok-ease) both; }
+
+.success-card > :nth-child(1) { animation: okPop .8s cubic-bezier(.34, 1.56, .64, 1) .25s both; }
+.success-card > :nth-child(2) { animation-delay: .45s; }
+.success-card > :nth-child(3) { animation-delay: .52s; }
+.success-card > :nth-child(4) { animation-delay: .60s; }
+.success-card > :nth-child(5) { animation-delay: .68s; }
+.success-card > :nth-child(6) { animation-delay: .76s; }
+.success-card > :nth-child(7) { animation-delay: .84s; }
+.success-card > :nth-child(8) { animation-delay: .92s; }
+.success-card > :nth-child(n+9) { animation-delay: 1s; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 550px) {
+    .success-page { padding: 40px 14px !important; }
+
+    .success-card {
+        padding: 30px 20px;
+        border-radius: 22px;
+    }
+
+    .success-card h1 { font-size: 24px; }
+
+    .success-icon {
+        width: 76px;
+        height: 76px;
+        font-size: 36px;
+    }
+
+    .success-details { gap: 15px 10px; }
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0s !important;
+        transition-duration: .01ms !important;
+    }
+}
